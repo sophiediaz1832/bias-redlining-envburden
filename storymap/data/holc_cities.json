@@ -1,0 +1,98 @@
+[
+  {
+    "key": "Chicago, IL",
+    "city": "Chicago",
+    "state": "IL",
+    "n": 703,
+    "bounds": [
+      [
+        41.4587,
+        -88.0815
+      ],
+      [
+        42.283,
+        -87.5245
+      ]
+    ]
+  },
+  {
+    "key": "Los Angeles, CA",
+    "city": "Los Angeles",
+    "state": "CA",
+    "n": 417,
+    "bounds": [
+      [
+        33.7061,
+        -118.6104
+      ],
+      [
+        34.3039,
+        -117.7028
+      ]
+    ]
+  },
+  {
+    "key": "Detroit, MI",
+    "city": "Detroit",
+    "state": "MI",
+    "n": 239,
+    "bounds": [
+      [
+        42.135,
+        -83.4004
+      ],
+      [
+        42.56,
+        -82.8729
+      ]
+    ]
+  },
+  {
+    "key": "Cleveland, OH",
+    "city": "Cleveland",
+    "state": "OH",
+    "n": 192,
+    "bounds": [
+      [
+        41.3493,
+        -81.9678
+      ],
+      [
+        41.6246,
+        -81.3799
+      ]
+    ]
+  },
+  {
+    "key": "New Orleans, LA",
+    "city": "New Orleans",
+    "state": "LA",
+    "n": 136,
+    "bounds": [
+      [
+        29.8972,
+        -90.1778
+      ],
+      [
+        30.0283,
+        -89.992
+      ]
+    ]
+  },
+  {
+    "key": "St. Louis, MO",
+    "city": "St. Louis",
+    "state": "MO",
+    "n": 127,
+    "bounds": [
+      [
+        38.5196,
+        -90.3906
+      ],
+      [
+        38.7572,
+        -90.1801
+      ]
+    ]
+  }
+]

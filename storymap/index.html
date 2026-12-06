@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redlining's Long Shadow — A U.S. Environmental Burden Storymap</title>
+  <meta name="description" content="A scroll-driven story about historic HOLC redlining and present-day environmental burden in U.S. counties.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="hero" id="top">
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="eyebrow eyebrow--light">A data story · United States</p>
+      <h1>Redlining's<br><em>Long Shadow</em></h1>
+      <p class="hero__dek">Historic HOLC maps graded neighborhoods for investment. Nearly a century later, the counties that contained those maps still carry a heavier environmental burden.</p>
+      <div class="hero__stats" aria-label="Dataset summary">
+        <div><strong>10,153</strong><span>HOLC polygons</span></div>
+        <div><strong>315</strong><span>counties mapped</span></div>
+        <div><strong>311</strong><span>counties with EJI</span></div>
+      </div>
+      <a class="scroll-cue" href="#map-story"><span>Scroll to begin</span><span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero__stripes" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="scrolly map-story" id="map-story" aria-labelledby="map-heading">
+      <div class="steps">
+        <article class="step reveal" data-metric="count">
+          <p class="step__number">01 / Mapping inequality</p>
+          <h2 id="map-heading">A map of advantage and disadvantage</h2>
+          <p>In the 1930s, the Home Owners' Loan Corporation rated neighborhoods from <strong>A ("Best")</strong> to <strong>D ("Hazardous")</strong>. The lowest grades were disproportionately assigned to Black, immigrant, and working-class neighborhoods—and helped steer decades of disinvestment.</p>
+          <p>The map shows the <strong>315 counties</strong> that contain at least one of the <strong>10,153 HOLC polygons</strong> in the dataset.</p>
+        </article>
+
+        <article class="step reveal" data-metric="density">
+          <p class="step__number">02 / Scale matters</p>
+          <h3>Redlining was an urban pattern</h3>
+          <p>Raw counts favor big counties. To compare places of different sizes, the map switches to <strong>HOLC polygons per 1,000 km²</strong> of county land. Dense clusters appear in older industrial cities, coastal metros, and the Great Lakes region.</p>
+        </article>
+
+        <article class="step reveal" data-metric="eji">
+          <p class="step__number">03 / Past meets present</p>
+          <h3>Joining redlining to present-day burden</h3>
+          <p>The CDC/ATSDR <strong>Environmental Justice Index (EJI)</strong> ranks census tracts on a 0–1 scale using environmental, social, and health indicators. We aggregate it to counties with population weights. <strong>311 counties</strong> have both HOLC and EJI data.</p>
+        </article>
+
+        <article class="step reveal" data-metric="ebm">
+          <p class="step__number">04 / The pattern</p>
+          <h3>More exposure, more burden</h3>
+          <p>Counties in the highest HOLC-density quartile average <strong>0.635</strong> on the Environmental Burden module, versus <strong>0.415</strong> in the lowest quartile. EJI also rises, but less steeply—from <strong>0.450</strong> to <strong>0.558</strong>.</p>
+          <p class="step__hint">Click a county for its numbers. Use the buttons to switch metrics.</p>
+        </article>
+      </div>
+
+      <div class="sticky map-sticky">
+        <div class="map-shell">
+          <div class="map-topbar">
+            <div class="metric-toggle" role="group" aria-label="Choose map metric">
+              <button class="metric-btn is-active" data-metric="count">HOLC count</button>
+              <button class="metric-btn" data-metric="density">HOLC density</button>
+              <button class="metric-btn" data-metric="eji">EJI</button>
+              <button class="metric-btn" data-metric="ebm">Environmental burden</button>
+            </div>
+            <button class="ghost-btn" id="reset-map" type="button">Reset view</button>
+          </div>
+          <div id="county-map" role="application" aria-label="Interactive county map of HOLC exposure and environmental burden"></div>
+          <div class="map-legend" id="map-legend" aria-live="polite"></div>
+          <form class="map-search" id="county-search-form">
+            <label for="county-search">Find a county</label>
+            <div class="search-row">
+              <input id="county-search" list="county-list" autocomplete="off" placeholder="e.g. Cook, IL">
+              <button class="search-btn" type="submit">Go</button>
+            </div>
+            <datalist id="county-list"></datalist>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-intro reveal" id="quartile-intro">
+      <p class="eyebrow">The quartile story</p>
+      <h2>Divide counties into four groups of equal size</h2>
+      <p>Ranking counties by area-adjusted HOLC exposure makes the comparison fairer. The bars show population-weighted county means; the whiskers show 95% confidence intervals.</p>
+    </section>
+
+    <section class="scrolly chart-story" id="quartile-story">
+      <div class="steps">
+        <article class="step reveal" data-chart="both">
+          <p class="step__number">01 / Quartiles</p>
+          <h2>Same number of counties, different exposure</h2>
+          <p>We split the 311 counties with both datasets into four equal groups by <strong>HOLC polygons per 1,000 km²</strong>. Q1 contains the least-exposed counties; Q4 contains the most-exposed.</p>
+        </article>
+
+        <article class="step reveal" data-chart="ebm">
+          <p class="step__number">02 / Environmental burden</p>
+          <h3>The burden climbs sharply</h3>
+          <p>Environmental Burden rises from <strong>0.415</strong> in Q1 to <strong>0.635</strong> in Q4—a <strong>0.220</strong> gap. The steepest jump comes between the third and fourth quartiles.</p>
+        </article>
+
+        <article class="step reveal" data-chart="eji">
+          <p class="step__number">03 / A flatter gradient</p>
+          <h3>Why does EJI rise less?</h3>
+          <p>EJI rises from <strong>0.450</strong> to <strong>0.558</strong>, a <strong>0.108</strong> gap. A plausible interpretation is that the neighborhoods most affected by historic redlining have also been the focus of equity-oriented policy, community organizing, and environmental-justice initiatives. Remediation and targeted investment can lower present-day environmental and health burdens, compressing the EJI gradient relative to the narrower Environmental Burden module.</p>
+          <p>Because EJI combines environmental, social, and health domains, those interventions may weaken its association with historic redlining more than they weaken the environmental-burden measure alone.</p>
+        </article>
+      </div>
+
+      <div class="sticky charts-sticky">
+        <div class="chart-grid">
+          <figure class="chart-card reveal" id="eji-card">
+            <figcaption>
+              <span class="chart-kicker">Cumulative burden</span>
+              <h3>EJI</h3>
+              <p class="chart-delta">+0.108 <span>from Q1 to Q4</span></p>
+            </figcaption>
+            <div class="canvas-wrap"><canvas id="eji-bars" role="img" aria-label="Bar chart of mean EJI by HOLC density quartile"></canvas></div>
+          </figure>
+          <figure class="chart-card reveal" id="ebm-card">
+            <figcaption>
+              <span class="chart-kicker">Environmental burden module</span>
+              <h3>Environmental Burden</h3>
+              <p class="chart-delta">+0.220 <span>from Q1 to Q4</span></p>
+            </figcaption>
+            <div class="canvas-wrap"><canvas id="ebm-bars" role="img" aria-label="Bar chart of mean environmental burden by HOLC density quartile"></canvas></div>
+          </figure>
+        </div>
+        <p class="chart-note">Population-weighted county means. Error bars are 95% confidence intervals.</p>
+      </div>
+    </section>
+
+    <section class="section-intro section-intro--wide reveal" id="explore-heading">
+      <p class="eyebrow">Explore the data</p>
+      <h2>Every county tells a different story</h2>
+      <p>Each point is a county. The x-axis is HOLC polygon density (log scale); the y-axis is the selected present-day burden measure. Hover for details, or click to pin a county.</p>
+    </section>
+
+    <section class="explore">
+      <div class="explore-grid">
+        <div class="scatter-card reveal">
+          <div class="chart-toolbar">
+            <div class="metric-toggle" role="group" aria-label="Choose scatterplot outcome">
+              <button class="scatter-btn is-active" data-metric="eji">EJI</button>
+              <button class="scatter-btn" data-metric="ebm">Environmental burden</button>
+            </div>
+          </div>
+          <div class="scatter-wrap"><canvas id="scatter-chart" role="img" aria-label="Scatterplot of HOLC density and environmental burden by county"></canvas></div>
+          <p class="chart-note" id="scatter-note">Simple linear fit shown for reference; associations are not causal.</p>
+        </div>
+
+        <aside class="county-card reveal" id="county-card" aria-live="polite">
+          <p class="eyebrow eyebrow--light">County profile</p>
+          <h3 id="county-card-title">Cook, IL</h3>
+          <p class="county-card__sub" id="county-card-sub">Click a point or a county on the map.</p>
+          <div class="county-stats" id="county-stats"></div>
+          <button class="ghost-btn ghost-btn--light" id="county-view-map" type="button">Find on map ↑</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="spotlight" id="spotlight">
+      <div class="spotlight-copy reveal">
+        <p class="eyebrow">Look closer</p>
+        <h2>The maps behind the numbers</h2>
+        <p>HOLC surveyors colored neighborhoods by perceived lending risk: <strong class="grade-a">A</strong> green, <strong class="grade-b">B</strong> blue, <strong class="grade-c">C</strong> yellow, <strong class="grade-d">D</strong> red. Choose a city to see its original polygons and the grade mix.</p>
+        <p class="small-note">These are historical documents. The grades reflect the prejudices of their time, not the quality of the neighborhoods.</p>
+        <div class="city-buttons" id="city-buttons" role="group" aria-label="Choose a city"></div>
+        <div class="city-summary" id="city-summary"></div>
+      </div>
+
+      <div class="spotlight-map-card reveal">
+        <div id="holc-map" role="application" aria-label="HOLC redlining map for the selected city"></div>
+        <div class="grade-legend" aria-label="HOLC grade colors">
+          <span><i class="grade-a"></i> A · Best</span>
+          <span><i class="grade-b"></i> B · Still desirable</span>
+          <span><i class="grade-c"></i> C · Declining</span>
+          <span><i class="grade-d"></i> D · Hazardous</span>
+          <span><i class="grade-other"></i> Other</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaways" id="takeaways">
+      <div class="takeaways__inner">
+        <p class="eyebrow eyebrow--light">What the data suggest</p>
+        <h2>A relationship, not a verdict</h2>
+        <div class="takeaway-grid">
+          <article class="reveal">
+            <span>01</span>
+            <h3>Burden is higher in high-exposure counties</h3>
+            <p>Environmental Burden rises from 0.415 in Q1 to 0.635 in Q4, and the association remains after controlling for county land area.</p>
+          </article>
+          <article class="reveal">
+            <span>02</span>
+            <h3>The EJI gradient is flatter</h3>
+            <p>EJI rises from 0.450 to 0.558. Equity-oriented policy, community organizing, and environmental-justice initiatives in the most affected neighborhoods may reduce current burdens and compress this gradient.</p>
+          </article>
+          <article class="reveal">
+            <span>03</span>
+            <h3>Correlation is not causation</h3>
+            <p>These are cross-sectional county averages. They cannot prove that redlining caused today's burden or that any single policy produced the attenuation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="methods" id="methods">
+      <div class="methods__inner reveal">
+        <p class="eyebrow">Methods &amp; sources</p>
+        <h2>How this story was built</h2>
+        <p>HOLC polygons are assigned to counties by polygon centroid. EJI tract percentiles are aggregated to counties with population weights, excluding missing values coded as −999. Exposure is HOLC polygons per 1,000 km² of county land area. Quartiles split the 311 counties with both datasets into four groups.</p>
+        <ul class="source-list">
+          <li><a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noreferrer">Mapping Inequality</a>, University of Richmond Digital Scholarship Lab</li>
+          <li><a href="https://www.atsdr.cdc.gov/place-health/php/eji/index.html" target="_blank" rel="noreferrer">CDC/ATSDR Environmental Justice Index</a> (2024)</li>
+          <li><a href="https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html" target="_blank" rel="noreferrer">U.S. Census Bureau</a> 2020 county boundaries</li>
+        </ul>
+        <p class="small-note">Data processing and models are documented in <code>notebook.ipynb</code>. Download the compact map data: <a href="data/counties.geojson" download>counties.geojson</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Redlining's Long Shadow · A data story built from public data.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

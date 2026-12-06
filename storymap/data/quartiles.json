@@ -1,0 +1,67 @@
+{
+  "counties": 311,
+  "map_counties": 315,
+  "holc_counties": 315,
+  "holc_polygons": 10153,
+  "eji_tracts": 82740,
+  "quartiles": [
+    {
+      "quartile": "Q1",
+      "label": "Q1 (lowest)",
+      "n": 78,
+      "density_min": 0.17,
+      "density_max": 3.25,
+      "eji_mean": 0.4504,
+      "eji_se": 0.0212,
+      "ebm_mean": 0.4153,
+      "ebm_se": 0.0172
+    },
+    {
+      "quartile": "Q2",
+      "label": "Q2",
+      "n": 78,
+      "density_min": 3.26,
+      "density_max": 12.74,
+      "eji_mean": 0.4881,
+      "eji_se": 0.0158,
+      "ebm_mean": 0.4654,
+      "ebm_se": 0.0166
+    },
+    {
+      "quartile": "Q3",
+      "label": "Q3",
+      "n": 77,
+      "density_min": 12.94,
+      "density_max": 37.03,
+      "eji_mean": 0.4896,
+      "eji_se": 0.0149,
+      "ebm_mean": 0.5339,
+      "ebm_se": 0.0145
+    },
+    {
+      "quartile": "Q4",
+      "label": "Q4 (highest)",
+      "n": 78,
+      "density_min": 37.11,
+      "density_max": 920.25,
+      "eji_mean": 0.5582,
+      "eji_se": 0.0143,
+      "ebm_mean": 0.6354,
+      "ebm_se": 0.0159
+    }
+  ],
+  "regressions": {
+    "eji": {
+      "slope": 0.00029287,
+      "intercept": 0.481724,
+      "r2": 0.0488,
+      "p": 8.472356146806582e-05
+    },
+    "ebm": {
+      "slope": 0.00057431,
+      "intercept": 0.483277,
+      "r2": 0.1632,
+      "p": 1.2153658620130158e-13
+    }
+  }
+}
