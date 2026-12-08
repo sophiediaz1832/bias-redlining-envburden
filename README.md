@@ -4,12 +4,14 @@
 **Course project:** Global change data analysis  
 **Interactive storymap:** [web/index.html](web/index.html)
 
-[![Notebook check](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml/badge.svg)](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml)
+[![Notebook check](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml/badge.svg?branch=main)](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml)
 
 ## Contents
 
+- [proposal.md](proposal.md) — project proposal
 - [notebook.ipynb](notebook.ipynb) — data processing, spatial joins, models, and figures
 - [web/index.html](web/index.html) — interactive scrollytelling page
+- [prompts/PROMPTS.md](prompts/PROMPTS.md) — exported coding-agent conversation
 - `data/` — source and derived data
 - `web/data/` — compact map data used by the web page
 
