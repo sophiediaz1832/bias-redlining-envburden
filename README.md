@@ -82,6 +82,8 @@ This project was made in Python 3.14.2 with the assistance of Kilo Code. The mod
 
 The model was used to draft and debug notebook code (pandas, GeoPandas, matplotlib/seaborn), refactor data loading and spatial joins, generate plots, build the storymap front-end (HTML/CSS/JS), and draft documentation. It made mistakes that were corrected: its first basemap used OpenStreetMap’s volunteer tile server, which returned blocked tiles; its first storymap data export contained invalid `NaN` values; and some early framing implied a mediation analysis that the notebook does not perform.
 
-The research question, data selection, analysis design, area-adjustment rationale, quartile comparisons, and interpretation of the EJI gradient are the author’s. I reviewed the model’s output against the data and rendered pages, requested corrections, and decided what to keep.
+The research question, data selection, analysis design, area-adjustment rationale, quartile comparisons, and interpretation of the EJI gradient are the author’s. I reviewed the model’s output against the data and rendered pages, requested corrections, and decided what to keep while inevitably having to troubleshoot along the way with the help of the professor and GSIs. 
+
+Pivoting from using Cal EnviroScreen Data to the Environmental Justice Index data from the CDC was something that required a human's judgement. In some cases, nine outputs is enough, but it took me making a judgement call to use a different construct of the same phenomenon for better, more generalizable results. 
 
 Read more about the carbon footprint, energy sourcing, and grid intensity for the model at this carbon dashboard: <https://carbon-api.nrp-nautilus.io/>
