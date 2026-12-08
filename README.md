@@ -2,16 +2,16 @@
 
 **Author:** Sophie Diaz  
 **Course project:** Global change data analysis  
-**Interactive storymap:** [storymap/index.html](storymap/index.html)
+**Interactive storymap:** [web/index.html](web/index.html)
 
-<!-- Add the GitHub Actions badge here once the notebook-check workflow is green. -->
+[![Notebook check](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml/badge.svg)](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml)
 
 ## Contents
 
 - [notebook.ipynb](notebook.ipynb) — data processing, spatial joins, models, and figures
-- [storymap/index.html](storymap/index.html) — interactive scrollytelling page
+- [web/index.html](web/index.html) — interactive scrollytelling page
 - `data/` — source and derived data
-- `storymap/data/` — compact map data used by the web page
+- `web/data/` — compact map data used by the web page
 
 ## Global change question
 
@@ -60,7 +60,7 @@ These are county-level ecological associations. The analysis assigns each HOLC p
 ## Run the storymap locally
 
 ```bash
-cd storymap
+cd web
 python3 -m http.server 8000
 ```
 
