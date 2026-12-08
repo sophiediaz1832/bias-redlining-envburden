@@ -2,7 +2,7 @@
 
 **Author:** Sophie Diaz  
 **Course project:** Global change data analysis  
-**Interactive storymap:** [web/index.html](web/index.html)
+**Interactive storymap:** [sophiediaz1832.github.io/bias-redlining-envburden](https://sophiediaz1832.github.io/bias-redlining-envburden/)
 
 [![Notebook check](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml/badge.svg?branch=main)](https://github.com/sophiediaz1832/bias-redlining-envburden/actions/workflows/notebook-check.yml)
 
@@ -68,12 +68,13 @@ python3 -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000).
 
-<!-- Replace the local storymap link with the GitHub Pages URL after publishing the site from a web/ folder. -->
+
 
 ## Optional project elements
 
 - **Vector data:** geopandas spatial join of HOLC polygons to Census county boundaries.
 - **Interactive app:** the storymap includes county search, metric switching, map popups, linked charts, and city-level HOLC maps.
+- **Web page:** published from `web/` through GitHub Pages at <https://sophiediaz1832.github.io/bias-redlining-envburden/>.
 
 ## AI use
 
