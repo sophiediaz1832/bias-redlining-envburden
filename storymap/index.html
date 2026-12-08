@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
   <title>Redlining's Long Shadow — A U.S. Environmental Burden Storymap</title>
   <meta name="description" content="A scroll-driven story about historic HOLC redlining and present-day environmental burden in U.S. counties.">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,6 +38,98 @@
           <p>In the 1930s, the Home Owners' Loan Corporation rated neighborhoods from <strong>A ("Best")</strong> to <strong>D ("Hazardous")</strong>. The lowest grades were disproportionately assigned to Black, immigrant, and working-class neighborhoods—and helped steer decades of disinvestment.</p>
           <p>The map shows the <strong>315 counties</strong> that contain at least one of the <strong>10,153 HOLC polygons</strong> in the dataset.</p>
         </article>
+
+        <aside class="proxy-box reveal" aria-labelledby="proxy-heading">
+          <p class="step__number">A note on the count</p>
+          <h3 id="proxy-heading">Polygon count as a proxy for discrimination</h3>
+          <p>Polygon count is more than a size statistic. It is a rough proxy for how finely a place was classified—and how much effort went into separating <strong>“desirable”</strong> from <strong>“undesirable”</strong> neighborhoods.</p>
+          <figure class="proxy-figure">
+            <svg viewBox="0 0 560 250" role="img" aria-labelledby="proxy-svg-title proxy-svg-desc">
+              <title id="proxy-svg-title">Few polygons versus many polygons</title>
+              <desc id="proxy-svg-desc">A two-panel conceptual diagram. The left panel shows a large area split into two color-coded zones with few boundaries and scattered dots. The right panel shows a dense grid of many small color-coded polygons, illustrating a much finer classification with many more boundaries.</desc>
+              <defs>
+                <marker id="proxy-arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                  <path d="M0,0 L7,3 L0,6 Z" fill="#a8432e"/>
+                </marker>
+              </defs>
+
+              <text x="10" y="16" class="proxy-svg-label">FEW POLYGONS</text>
+              <rect x="10" y="26" width="218" height="148" rx="12" fill="#f6f1e8" stroke="#d9d2c7"/>
+              <rect x="22" y="38" width="94" height="124" rx="6" fill="#dcead6" stroke="#b9cfb0"/>
+              <rect x="116" y="38" width="100" height="124" rx="6" fill="#f4dfe2" stroke="#dfbdc2"/>
+              <line x1="116" y1="38" x2="116" y2="162" stroke="#6f655b" stroke-width="2" stroke-dasharray="6 5"/>
+              <circle cx="55" cy="76" r="4" fill="#3b342d"/>
+              <circle cx="82" cy="112" r="4" fill="#3b342d"/>
+              <circle cx="96" cy="146" r="4" fill="#3b342d"/>
+              <circle cx="150" cy="70" r="4" fill="#3b342d"/>
+              <circle cx="184" cy="102" r="4" fill="#3b342d"/>
+              <circle cx="198" cy="144" r="4" fill="#3b342d"/>
+              <circle cx="137" cy="132" r="4" fill="#3b342d"/>
+              <text x="10" y="196" class="proxy-svg-caption">Coarse categories</text>
+              <text x="10" y="212" class="proxy-svg-caption">Few boundaries to enforce</text>
+              <text x="10" y="228" class="proxy-svg-caption">Little sorting effort</text>
+
+              <text x="268" y="88" class="proxy-svg-caption" text-anchor="middle">more boundaries</text>
+              <line x1="242" y1="108" x2="288" y2="108" stroke="#a8432e" stroke-width="2" marker-end="url(#proxy-arrow)"/>
+
+              <text x="310" y="16" class="proxy-svg-label">600+ POLYGONS</text>
+              <rect x="310" y="26" width="240" height="148" rx="12" fill="#f6f1e8" stroke="#d9d2c7"/>
+              <g stroke="#fffdf8" stroke-width="1.5">
+        <rect x="322" y="38" width="24" height="20" rx="2" fill="#76a865"/>
+        <rect x="348" y="38" width="24" height="20" rx="2" fill="#76a865"/>
+        <rect x="374" y="38" width="24" height="20" rx="2" fill="#7cb5bd"/>
+        <rect x="400" y="38" width="24" height="20" rx="2" fill="#d9b44a"/>
+        <rect x="426" y="38" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="452" y="38" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="478" y="38" width="24" height="20" rx="2" fill="#2d2a26"/>
+        <rect x="504" y="38" width="24" height="20" rx="2" fill="#76a865"/>
+        <rect x="322" y="60" width="24" height="20" rx="2" fill="#76a865"/>
+        <rect x="348" y="60" width="24" height="20" rx="2" fill="#7cb5bd"/>
+        <rect x="374" y="60" width="24" height="20" rx="2" fill="#7cb5bd"/>
+        <rect x="400" y="60" width="24" height="20" rx="2" fill="#d9b44a"/>
+        <rect x="426" y="60" width="24" height="20" rx="2" fill="#2d2a26"/>
+        <rect x="452" y="60" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="478" y="60" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="504" y="60" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="322" y="82" width="24" height="20" rx="2" fill="#7cb5bd"/>
+        <rect x="348" y="82" width="24" height="20" rx="2" fill="#7cb5bd"/>
+        <rect x="374" y="82" width="24" height="20" rx="2" fill="#d9b44a"/>
+        <rect x="400" y="82" width="24" height="20" rx="2" fill="#d9b44a"/>
+        <rect x="426" y="82" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="452" y="82" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="478" y="82" width="24" height="20" rx="2" fill="#2d2a26"/>
+        <rect x="504" y="82" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="322" y="104" width="24" height="20" rx="2" fill="#76a865"/>
+        <rect x="348" y="104" width="24" height="20" rx="2" fill="#7cb5bd"/>
+        <rect x="374" y="104" width="24" height="20" rx="2" fill="#d9b44a"/>
+        <rect x="400" y="104" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="426" y="104" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="452" y="104" width="24" height="20" rx="2" fill="#2d2a26"/>
+        <rect x="478" y="104" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="504" y="104" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="322" y="126" width="24" height="20" rx="2" fill="#76a865"/>
+        <rect x="348" y="126" width="24" height="20" rx="2" fill="#76a865"/>
+        <rect x="374" y="126" width="24" height="20" rx="2" fill="#d9b44a"/>
+        <rect x="400" y="126" width="24" height="20" rx="2" fill="#d9b44a"/>
+        <rect x="426" y="126" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="452" y="126" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="478" y="126" width="24" height="20" rx="2" fill="#d9838d"/>
+        <rect x="504" y="126" width="24" height="20" rx="2" fill="#2d2a26"/>
+              </g>
+              <circle cx="334" cy="48" r="3" fill="#171512" opacity=".85"/>
+              <circle cx="334" cy="70" r="3" fill="#171512" opacity=".85"/>
+              <circle cx="438" cy="114" r="3" fill="#171512" opacity=".85"/>
+              <circle cx="516" cy="136" r="3" fill="#171512" opacity=".85"/>
+              <text x="310" y="196" class="proxy-svg-caption">Fine-grained categories</text>
+              <text x="310" y="212" class="proxy-svg-caption">Many boundaries to enforce</text>
+              <text x="310" y="228" class="proxy-svg-caption">Stronger sorting effort</text>
+            </svg>
+            <figcaption>Conceptual illustration, not a literal map.</figcaption>
+          </figure>
+          <p>A few polygons describe a coarse distinction. With only a couple of boundaries, there is little administrative machinery for sorting neighborhoods and people. Hundreds of polygons imply many fine-grained distinctions—more boundaries to draw, defend, and enforce. That density is consistent with a stronger effort to keep some areas, and the people who live there, apart from “desirable” ones.</p>
+          <p>Cook County, Illinois, contains <strong>623 HOLC polygons</strong>; most counties contain far fewer. We read the number of distinctions as a proxy for the intensity of discriminatory classification, not as a direct measure of intent.</p>
+          <p class="proxy-box__caveat">A bigger county can also contain more polygons simply because it covers more land. The next step adjusts for county area so size does not masquerade as discrimination intensity.</p>
+        </aside>
 
         <article class="step reveal" data-metric="density">
           <p class="step__number">02 / Scale matters</p>
@@ -214,6 +307,11 @@
         <p class="eyebrow">Methods &amp; sources</p>
         <h2>How this story was built</h2>
         <p>HOLC polygons are assigned to counties by polygon centroid. EJI tract percentiles are aggregated to counties with population weights, excluding missing values coded as −999. Exposure is HOLC polygons per 1,000 km² of county land area. Quartiles split the 311 counties with both datasets into four groups.</p>
+        <aside class="methods-box">
+          <h3>Why control for county size?</h3>
+          <p>Raw counts are not a fair comparison across counties of different sizes. A county with the land area of Maryland will mechanically contain more HOLC polygons than a compact city county, even if the underlying level of discrimination is similar. Calling the larger county “more discriminatory” just because it has more polygons confuses size with intensity. Dividing by county land area puts places on a common footing, so the analysis compares <strong>polygons per 1,000 km²</strong>, not raw counts.</p>
+        </aside>
+
         <ul class="source-list">
           <li><a href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noreferrer">Mapping Inequality</a>, University of Richmond Digital Scholarship Lab</li>
           <li><a href="https://www.atsdr.cdc.gov/place-health/php/eji/index.html" target="_blank" rel="noreferrer">CDC/ATSDR Environmental Justice Index</a> (2024)</li>
@@ -231,6 +329,6 @@
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="vendor/chart.umd.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

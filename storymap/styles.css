@@ -304,6 +304,69 @@ strong {
   font-size: 0.85rem !important;
 }
 
+.proxy-box {
+  width: calc(100% - clamp(1rem, 2vw, 1.5rem));
+  max-width: 38rem;
+  margin: 0 0 4rem clamp(1rem, 2vw, 1.5rem);
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper-2);
+  box-shadow: 0 18px 50px rgba(23, 21, 18, 0.08);
+}
+
+.proxy-box h3 {
+  max-width: none;
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+}
+
+.proxy-box p {
+  max-width: none;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.proxy-figure {
+  margin: 1rem 0 1.1rem;
+}
+
+.proxy-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.proxy-figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+  text-align: center;
+}
+
+.proxy-svg-label {
+  fill: var(--ink);
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.proxy-svg-caption {
+  fill: var(--muted);
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.proxy-box__caveat {
+  margin-bottom: 0 !important;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted) !important;
+  font-size: 0.78rem !important;
+}
+
 .sticky {
   position: sticky;
   top: 0;
@@ -507,8 +570,7 @@ strong {
 
 #county-map .leaflet-tile-pane,
 #holc-map .leaflet-tile-pane {
-  filter: grayscale(65%) contrast(92%) brightness(103%);
-  opacity: 0.8;
+  opacity: 0.92;
 }
 
 .leaflet-tooltip.county-tooltip {
@@ -991,6 +1053,24 @@ i.grade-other { background: #222; }
   color: var(--muted);
 }
 
+.methods-box {
+  margin: 1.5rem 0;
+  padding: 1.2rem 1.3rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 16px 16px 0;
+  background: var(--paper-2);
+}
+
+.methods-box h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.methods-box p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
 .source-list {
   margin: 1.5rem 0;
   padding: 0;
@@ -1093,6 +1173,11 @@ code {
   .step h2,
   .step h3 {
     max-width: 22ch;
+  }
+
+  .proxy-box {
+    width: calc(100% - 2rem);
+    margin: 0 1rem 2.5rem;
   }
 
   .chart-story .charts-sticky {
